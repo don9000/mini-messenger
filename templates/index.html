@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Message Board</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+        form { margin-bottom: 20px; }
+        input[type=text] { width: 80%; padding: 8px; }
+        button { padding: 8px 16px; }
+        li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <h1>Mini Message Board</h1>
+    <form action="/add" method="post">
+        <input type="text" name="message" placeholder="Write a message..." required>
+        <button type="submit">Post</button>
+    </form>
+
+    <ul>
+        {% for m in messages %}
+        <li>{{ m }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
